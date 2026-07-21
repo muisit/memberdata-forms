@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 import type { Ref } from 'vue';
 const props = defineProps<{
     nonce:string;
@@ -20,6 +20,12 @@ data.getForm(props.form);
 const fieldValues:Ref<Array<string>> = ref([]);
 const fieldErrors:Ref<Array<Array<string>>> = ref([]);
 const submitDisabled = ref(false);
+
+watch(() => data.currentForm, () => {
+    if (fieldValues.value.length == 0) {
+        fieldValues.value = getFields().map((fld:Field) => fld.defaultValue || '');
+    }
+});
 
 function getFields()
 {
