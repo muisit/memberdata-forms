@@ -12,7 +12,7 @@
  * Plugin Name:         memberdata-forms
  * Plugin URI:          https://github.com/muisit/memberdata-forms
  * Description:         Creating forms attached to sheets and validate data entry
- * Version:             1.0.13
+ * Version:             1.0.14
  * Requires at least:   6.1
  * Requires PHP:        8.0
  * Author:              Michiel Uitdehaag
